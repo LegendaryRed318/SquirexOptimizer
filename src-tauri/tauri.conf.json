@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "SQUIRE X OPTIMIZER OS",
+  "version": "1.0.0",
+  "identifier": "com.squire.optimizer",
+  "build": {
+    "devUrl": "http://localhost:1420",
+    "frontendDist": "../frontend/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "SQUIRE X OPTIMIZER OS",
+        "width": 1200,
+        "minWidth": 1024,
+        "minHeight": 768
+      }
+    ],
+    "withGlobalTauri": true
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["msi", "nsis"],
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "publisher": "Squire Team",
+    "copyright": "Copyright © 2025 Squire Team. All rights reserved.",
+    "category": "Utility",
+    "shortDescription": "Next-Gen Gaming & System Optimization Suite",
+    "longDescription": "SQUIRE X OPTIMIZER OS is a powerful system optimization tool designed for gamers. It provides real-time performance monitoring, system tweaks, network optimization, and game-specific profiles to maximize your gaming experience.",
+    "windows": {
+      "certificateThumbprint": null,
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "",
+      "wix": {
+        "language": "en-US"
+      },
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "installMode": "currentUser",
+        "languages": ["English"],
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}

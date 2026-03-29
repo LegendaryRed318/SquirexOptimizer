@@ -1,0 +1,44 @@
+/* System Monitoring Styles */
+.system-metrics-progress {
+  --progress-width: 0%;
+  width: var(--progress-width);
+}
+
+/* Progress bar color classes */
+.progress-green {
+  background: linear-gradient(90deg, #4ade80, #22c55e);
+}
+
+.progress-yellow {
+  background: linear-gradient(90deg, #fbbf24, #f59e0b);
+}
+
+.progress-red {
+  background: linear-gradient(90deg, #f87171, #ef4444);
+}
+
+.progress-cyan {
+  background: linear-gradient(90deg, #22d3ee, #06b6d4);
+}
+
+.progress-orange {
+  background: linear-gradient(90deg, #fb923c, #f97316);
+}
+
+/* Network bars specific styling */
+.network-download {
+  background: linear-gradient(90deg, #22d3ee, #06b6d4);
+}
+
+.network-upload {
+  background: linear-gradient(90deg, #4ade80, #22c55e);
+}
+
+/* Smooth transitions for all progress bars */
+.system-metrics-progress,
+.network-upload,
+.network-download {
+  transition: width 0.3s ease-in-out;
+  border-radius: 9999px;
+  height: 0.5rem;
+}

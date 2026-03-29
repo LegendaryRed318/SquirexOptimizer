@@ -1,0 +1,56 @@
+   Compiling squire-optimizer-os v1.0.0 (C:\Users\olami\Documents\squiretheultimzate\src-tauri)
+error[E0433]: failed to resolve: could not find `__cmd__get_gpu_info` in `commands`
+  --> src\main.rs:16:23
+   |
+16 |             commands::get_gpu_info,
+   |                       ^^^^^^^^^^^^ could not find `__cmd__get_gpu_info` in `commands`
+
+warning: unused import: `std::collections::HashMap`
+ --> src\ai_assistant\mod.rs:2:5
+  |
+2 | use std::collections::HashMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `tokio::time::sleep`
+ --> src\optimization\mod.rs:3:5
+  |
+3 | use tokio::time::sleep;
+  |     ^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `sys`
+   --> src\commands.rs:139:9
+    |
+139 |     let sys = System::new_all();
+    |         ^^^ help: if this is intentional, prefix it with an underscore: `_sys`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `personality`
+   --> src\ai_assistant\mod.rs:122:9
+    |
+122 |     let personality = AIPersonality::new();
+    |         ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_personality`
+
+error[E0382]: borrow of moved value: `recommendations`
+   --> src\ai_assistant\mod.rs:134:49
+    |
+128 |     let recommendations = generate_system_scan_recommendations(&system_metrics);
+    |         --------------- move occurs because `recommendations` has type `Vec<OptimizationRecommendation>`, which does not implement the `Copy` trait
+...
+133 |         recommendations,
+    |         --------------- value moved here
+134 |         overall_health: calculate_system_health(&recommendations),
+    |                                                 ^^^^^^^^^^^^^^^^ value borrowed here after move
+    |
+    = note: borrow occurs due to deref coercion to `[OptimizationRecommendation]`
+help: consider cloning the value if the performance cost is acceptable
+    |
+133 |         recommendations: recommendations.clone(),
+    |                        +++++++++++++++++++++++++
+
+Some errors have detailed explanations: E0382, E0433.
+For more information about an error, try `rustc --explain E0382`.
+warning: `squire-optimizer-os` (bin "squire-optimizer-os") generated 4 warnings
+error: could not compile `squire-optimizer-os` (bin "squire-optimizer-os") due to 2 previous errors; 4 warnings emitted

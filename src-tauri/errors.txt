@@ -1,0 +1,238 @@
+   Compiling squire-optimizer-os v1.0.0 (C:\Users\olami\Documents\squiretheultimzate\src-tauri)
+error: proc macro panicked
+  --> src\main.rs:58:14
+   |
+58 |         .run(tauri::generate_context!())
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: message: failed to parse icon C:\Users\olami\Documents\squiretheultimzate\src-tauri\icons/icon.ico: failed to fill whole buffer
+
+error[E0432]: unresolved import `sysinfo::SystemExt`
+ --> src\commands.rs:1:58
+  |
+1 | use sysinfo::{System, CpuRefreshKind, MemoryRefreshKind, SystemExt};
+  |                                                          ^^^^^^^^^
+  |                                                          |
+  |                                                          no `SystemExt` in the root
+  |                                                          help: a similar name exists in the module: `System`
+
+error: cannot find derive macro `Serialize` in this scope
+  --> src\commands.rs:13:10
+   |
+13 | #[derive(Serialize, Deserialize)]
+   |          ^^^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+ 1 + use serde::Serialize;
+   |
+
+error: cannot find derive macro `Deserialize` in this scope
+  --> src\commands.rs:13:21
+   |
+13 | #[derive(Serialize, Deserialize)]
+   |                     ^^^^^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+ 1 + use serde::Deserialize;
+   |
+
+error: cannot find derive macro `Serialize` in this scope
+ --> src\commands.rs:3:10
+  |
+3 | #[derive(Serialize, Deserialize)]
+  |          ^^^^^^^^^
+  |
+help: consider importing this derive macro
+  |
+1 + use serde::Serialize;
+  |
+
+error: cannot find derive macro `Deserialize` in this scope
+ --> src\commands.rs:3:21
+  |
+3 | #[derive(Serialize, Deserialize)]
+  |                     ^^^^^^^^^^^
+  |
+help: consider importing this derive macro
+  |
+1 + use serde::Deserialize;
+  |
+
+warning: unused imports: `CpuRefreshKind` and `MemoryRefreshKind`
+ --> src\commands.rs:1:23
+  |
+1 | use sysinfo::{System, CpuRefreshKind, MemoryRefreshKind, SystemExt};
+  |                       ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `tauri::Manager`
+  --> src\main.rs:12:5
+   |
+12 | use tauri::Manager;
+   |     ^^^^^^^^^^^^^^
+
+error[E0599]: no method named `refresh_cpu` found for struct `sysinfo::System` in the current scope
+  --> src\commands.rs:24:12
+   |
+24 |     system.refresh_cpu();
+   |            ^^^^^^^^^^^
+   |
+help: there is a method `refresh_cpu_all` with a similar name
+   |
+24 |     system.refresh_cpu_all();
+   |                       ++++
+
+error[E0599]: no method named `global_cpu_info` found for struct `sysinfo::System` in the current scope
+  --> src\commands.rs:28:27
+   |
+28 |         cpu_usage: system.global_cpu_info().cpu_usage(),
+   |                           ^^^^^^^^^^^^^^^
+   |
+help: there is a method `global_cpu_usage` with a similar name
+   |
+28 -         cpu_usage: system.global_cpu_info().cpu_usage(),
+28 +         cpu_usage: system.global_cpu_usage().cpu_usage(),
+   |
+
+error[E0599]: the method `async_kind` exists for reference `&impl Future<Output = Result<SystemInfo, std::string::String>>`, but its trait bounds were not satisfied
+  --> src\commands.rs:21:1
+   |
+21 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ method cannot be called due to unsatisfied trait bounds
+   |
+  ::: src\main.rs:16:25
+   |
+16 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+17 | |             // System commands
+18 | |             commands::get_system_info,
+19 | |             commands::apply_system_tweaks,
+...  |
+47 | |             commands::verify_token,
+48 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: the following trait bounds were not satisfied:
+           `impl Future<Output = Result<SystemInfo, std::string::String>>: IpcResponse`
+           which is required by `&impl Future<Output = Result<SystemInfo, std::string::String>>: tauri::ipc::private::ResponseKind`
+           `<&impl Future<Output = Result<SystemInfo, std::string::String>> as Future>::Output = Result<_, _>`
+           which is required by `&impl Future<Output = Result<SystemInfo, std::string::String>>: tauri::ipc::private::ResultFutureKind`
+           `&impl Future<Output = Result<SystemInfo, std::string::String>>: Future`
+           which is required by `&impl Future<Output = Result<SystemInfo, std::string::String>>: tauri::ipc::private::ResultFutureKind`
+   = note: this error originates in the macro `commands::__cmd__get_system_info` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0599]: the method `async_kind` exists for reference `&impl Future<Output = Result<OptimizationResult, std::string::String>>`, but its trait bounds were not satisfied
+  --> src\commands.rs:37:1
+   |
+37 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ method cannot be called due to unsatisfied trait bounds
+   |
+  ::: src\main.rs:16:25
+   |
+16 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+17 | |             // System commands
+18 | |             commands::get_system_info,
+19 | |             commands::apply_system_tweaks,
+...  |
+47 | |             commands::verify_token,
+48 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: the following trait bounds were not satisfied:
+           `impl Future<Output = Result<OptimizationResult, std::string::String>>: IpcResponse`
+           which is required by `&impl Future<Output = Result<OptimizationResult, std::string::String>>: tauri::ipc::private::ResponseKind`
+           `<&impl Future<Output = Result<OptimizationResult, std::string::String>> as Future>::Output = Result<_, _>`
+           which is required by `&impl Future<Output = Result<OptimizationResult, std::string::String>>: tauri::ipc::private::ResultFutureKind`
+           `&impl Future<Output = Result<OptimizationResult, std::string::String>>: Future`
+           which is required by `&impl Future<Output = Result<OptimizationResult, std::string::String>>: tauri::ipc::private::ResultFutureKind`
+   = note: this error originates in the macro `commands::__cmd__apply_system_tweaks` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0599]: the method `async_kind` exists for reference `&impl Future<Output = Result<OptimizationResult, std::string::String>>`, but its trait bounds were not satisfied
+  --> src\commands.rs:57:1
+   |
+57 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ method cannot be called due to unsatisfied trait bounds
+   |
+  ::: src\main.rs:16:25
+   |
+16 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+17 | |             // System commands
+18 | |             commands::get_system_info,
+19 | |             commands::apply_system_tweaks,
+...  |
+47 | |             commands::verify_token,
+48 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: the following trait bounds were not satisfied:
+           `impl Future<Output = Result<OptimizationResult, std::string::String>>: IpcResponse`
+           which is required by `&impl Future<Output = Result<OptimizationResult, std::string::String>>: tauri::ipc::private::ResponseKind`
+           `<&impl Future<Output = Result<OptimizationResult, std::string::String>> as Future>::Output = Result<_, _>`
+           which is required by `&impl Future<Output = Result<OptimizationResult, std::string::String>>: tauri::ipc::private::ResultFutureKind`
+           `&impl Future<Output = Result<OptimizationResult, std::string::String>>: Future`
+           which is required by `&impl Future<Output = Result<OptimizationResult, std::string::String>>: tauri::ipc::private::ResultFutureKind`
+   = note: this error originates in the macro `commands::__cmd__revert_system_tweaks` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0599]: the method `async_kind` exists for reference `&impl Future<Output = Result<OptimizationResult, std::string::String>>`, but its trait bounds were not satisfied
+  --> src\commands.rs:72:1
+   |
+72 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ method cannot be called due to unsatisfied trait bounds
+   |
+  ::: src\main.rs:16:25
+   |
+16 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________-
+17 | |             // System commands
+18 | |             commands::get_system_info,
+19 | |             commands::apply_system_tweaks,
+...  |
+47 | |             commands::verify_token,
+48 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: the following trait bounds were not satisfied:
+           `impl Future<Output = Result<OptimizationResult, std::string::String>>: IpcResponse`
+           which is required by `&impl Future<Output = Result<OptimizationResult, std::string::String>>: tauri::ipc::private::ResponseKind`
+           `<&impl Future<Output = Result<OptimizationResult, std::string::String>> as Future>::Output = Result<_, _>`
+           which is required by `&impl Future<Output = Result<OptimizationResult, std::string::String>>: tauri::ipc::private::ResultFutureKind`
+           `&impl Future<Output = Result<OptimizationResult, std::string::String>>: Future`
+           which is required by `&impl Future<Output = Result<OptimizationResult, std::string::String>>: tauri::ipc::private::ResultFutureKind`
+   = note: this error originates in the macro `commands::__cmd__apply_network_optimization` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0599]: the method `async_kind` exists for reference `&impl Future<Output = Result<OptimizationResult, std::string::String>>`, but its trait bounds were not satisfied
+   --> src\commands.rs:106:1
+    |
+106 |   #[tauri::command]
+    |   ^^^^^^^^^^^^^^^^^ method cannot be called due to unsatisfied trait bounds
+    |
+   ::: src\main.rs:16:25
+    |
+ 16 |           .invoke_handler(tauri::generate_handler![
+    |  _________________________-
+ 17 | |             // System commands
+ 18 | |             commands::get_system_info,
+ 19 | |             commands::apply_system_tweaks,
+...   |
+ 47 | |             commands::verify_token,
+ 48 | |         ])
+    | |_________- in this macro invocation
+    |
+    = note: the following trait bounds were not satisfied:
+            `impl Future<Output = Result<OptimizationResult, std::string::String>>: IpcResponse`
+            which is required by `&impl Future<Output = Result<OptimizationResult, std::string::String>>: tauri::ipc::private::ResponseKind`
+            `<&impl Future<Output = Result<OptimizationResult, std::string::String>> as Future>::Output = Result<_, _>`
+            which is required by `&impl Future<Output = Result<OptimizationResult, std::string::String>>: tauri::ipc::private::ResultFutureKind`
+            `&impl Future<Output = Result<OptimizationResult, std::string::String>>: Future`
+            which is required by `&impl Future<Output = Result<OptimizationResult, std::string::String>>: tauri::ipc::private::ResultFutureKind`
+    = note: this error originates in the macro `commands::__cmd__apply_game_profile` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0432, E0599.
+For more information about an error, try `rustc --explain E0432`.
+warning: `squire-optimizer-os` (bin "squire-optimizer-os") generated 2 warnings
+error: could not compile `squire-optimizer-os` (bin "squire-optimizer-os") due to 13 previous errors; 2 warnings emitted

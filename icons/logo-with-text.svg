@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a1a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2d2d2d;stop-opacity:1" />
+    </linearGradient>
+
+    <!-- Neon Glow Effect -->
+    <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Text Glow -->
+    <filter id="textGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Metallic Gradient -->
+    <linearGradient id="metallicGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00ffff;stop-opacity:0.9" />
+      <stop offset="25%" style="stop-color:#0099ff;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#0066ff;stop-opacity:1" />
+      <stop offset="75%" style="stop-color:#0033ff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0000ff;stop-opacity:0.9" />
+    </linearGradient>
+
+    <!-- Knight Helmet Gradient -->
+    <radialGradient id="helmetGradient" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" style="stop-color:#00ffff;stop-opacity:0.3" />
+      <stop offset="70%" style="stop-color:#0099ff;stop-opacity:0.1" />
+      <stop offset="100%" style="stop-color:#000000;stop-opacity:0.8" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#bgGradient)"/>
+
+  <!-- Main Logo positioned at top -->
+  <g transform="translate(400, 200)">
+    <!-- Left side of X -->
+    <path d="M -80 -80 L -40 -40 L -40 40 L -80 80 L -120 40 L -120 -40 Z"
+          fill="url(#helmetGradient)"
+          stroke="url(#metallicGradient)"
+          stroke-width="2"
+          filter="url(#neonGlow)"/>
+
+    <!-- Right side of X -->
+    <path d="M 80 -80 L 40 -40 L 40 40 L 80 80 L 120 40 L 120 -40 Z"
+          fill="url(#helmetGradient)"
+          stroke="url(#metallicGradient)"
+          stroke-width="2"
+          filter="url(#neonGlow)"/>
+
+    <!-- Center connection -->
+    <circle cx="0" cy="0" r="16"
+            fill="url(#metallicGradient)"
+            stroke="#00ffff"
+            stroke-width="1.5"
+            filter="url(#neonGlow)"/>
+
+    <!-- Knight helmet details -->
+    <g fill="url(#metallicGradient)" opacity="0.8">
+      <!-- Helmet crest -->
+      <path d="M -50 -90 Q 0 -105 50 -90 Q 25 -97 0 -97 Q -25 -97 -50 -90"/>
+
+      <!-- Visor opening -->
+      <ellipse cx="0" cy="-15" rx="45" ry="25"
+               fill="none"
+               stroke="url(#metallicGradient)"
+               stroke-width="1.5"
+               opacity="0.6"/>
+
+      <!-- Side vents -->
+      <g stroke="url(#metallicGradient)" stroke-width="1" opacity="0.7">
+        <line x1="-90" y1="-25" x2="-82" y2="-25"/>
+        <line x1="-90" y1="-12" x2="-82" y2="-12"/>
+        <line x1="-90" y1="0" x2="-82" y2="0"/>
+        <line x1="-90" y1="12" x2="-82" y2="12"/>
+        <line x1="-90" y1="25" x2="-82" y2="25"/>
+
+        <line x1="90" y1="-25" x2="82" y2="-25"/>
+        <line x1="90" y1="-12" x2="82" y2="-12"/>
+        <line x1="90" y1="0" x2="82" y2="0"/>
+        <line x1="90" y1="12" x2="82" y2="12"/>
+        <line x1="90" y1="25" x2="82" y2="25"/>
+      </g>
+    </g>
+
+    <!-- Additional highlights -->
+    <g stroke="#00ffff" stroke-width="0.8" opacity="0.8" fill="none">
+      <path d="M -65 -65 L -45 -45"/>
+      <path d="M -65 65 L -45 45"/>
+      <path d="M 65 -65 L 45 -45"/>
+      <path d="M 65 65 L 45 45"/>
+    </g>
+  </g>
+
+  <!-- Text Layout -->
+  <g transform="translate(400, 400)">
+    <!-- SQUIRE X - Tech/Aggressive Style -->
+    <text x="0" y="-60" text-anchor="middle" font-family="Arial Black, Impact, sans-serif"
+          font-size="48" font-weight="900" fill="url(#textGradient)" filter="url(#textGlow)">
+      SQUIRE X
+    </text>
+
+    <!-- Optimizer OS - Clean Sans-serif -->
+    <text x="0" y="-10" text-anchor="middle" font-family="Montserrat, 'Segoe UI', Tahoma, sans-serif"
+          font-size="28" font-weight="300" fill="#cccccc" opacity="0.9">
+      Optimizer OS
+    </text>
+
+    <!-- Tagline - Simple and readable -->
+    <text x="0" y="30" text-anchor="middle" font-family="'Helvetica Neue Light', 'Open Sans Light', Arial, sans-serif"
+          font-size="18" font-weight="300" fill="#888888" opacity="0.8">
+      Made by gamers, for gamers
+    </text>
+  </g>
+
+  <!-- Decorative elements -->
+  <g opacity="0.4">
+    <!-- Corner indicators -->
+    <circle cx="50" cy="50" r="4" fill="#00ffff" filter="url(#neonGlow)"/>
+    <circle cx="750" cy="50" r="4" fill="#00ffff" filter="url(#neonGlow)"/>
+    <circle cx="50" cy="550" r="4" fill="#00ffff" filter="url(#neonGlow)"/>
+    <circle cx="750" cy="550" r="4" fill="#00ffff" filter="url(#neonGlow)"/>
+
+    <!-- Subtle particles -->
+    <circle cx="200" cy="150" r="1.5" fill="#ffffff"/>
+    <circle cx="600" cy="150" r="1.5" fill="#ffffff"/>
+    <circle cx="200" cy="450" r="1.5" fill="#ffffff"/>
+    <circle cx="600" cy="450" r="1.5" fill="#ffffff"/>
+  </g>
+</svg>

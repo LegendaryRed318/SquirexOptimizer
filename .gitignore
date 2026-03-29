@@ -1,0 +1,44 @@
+# Node
+node_modules/
+*.log
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Build
+/dist/
+/build/
+/.vite/
+/.parcel-cache/
+
+# Tauri
+/src-tauri/target/
+/src-tauri/**/target/
+/src-tauri/src-tauri.exe
+/tauri-build/
+
+# Rust
+/target/
+**/*.rlib
+Cargo.lock
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Environment Variables (SECURITY: Never commit OAuth credentials!)
+.env
+.env.local
+.env.development
+.env.production
+.env.*.local
+
+# Frontend environment files
+frontend/.env
+frontend/.env.local
+frontend/.env.development
+frontend/.env.production

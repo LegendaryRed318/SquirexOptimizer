@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="bgGradient" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" style="stop-color:#0a0a0a;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#1a1a1a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2a2a2a;stop-opacity:1" />
+    </radialGradient>
+
+    <!-- Main Glow Effect -->
+    <filter id="mainGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Subtle Glow -->
+    <filter id="subtleGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- X Gradient -->
+    <linearGradient id="xGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00ffff;stop-opacity:0.9" />
+      <stop offset="25%" style="stop-color:#0099ff;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#0066ff;stop-opacity:1" />
+      <stop offset="75%" style="stop-color:#0033ff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0000ff;stop-opacity:0.9" />
+    </linearGradient>
+
+    <!-- Particle Gradient -->
+    <radialGradient id="particleGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#00ffff;stop-opacity:0.3" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bgGradient)"/>
+
+  <!-- Animated Background Particles -->
+  <g opacity="0.3">
+    <!-- Floating particles -->
+    <circle cx="100" cy="100" r="2" fill="url(#particleGradient)">
+      <animateMotion dur="12s" repeatCount="indefinite">
+        <path d="M 0,0 Q 50,-30 100,0 T 200,0 Q 150,50 100,100 T 0,100 Q 50,50 100,0"/>
+      </animateMotion>
+    </circle>
+
+    <circle cx="412" cy="100" r="1.5" fill="url(#particleGradient)">
+      <animateMotion dur="10s" repeatCount="indefinite">
+        <path d="M 0,0 Q -50,-30 -100,0 T -200,0 Q -150,50 -100,100 T 0,100 Q 50,50 100,0"/>
+      </animateMotion>
+    </circle>
+
+    <circle cx="100" cy="412" r="2" fill="url(#particleGradient)">
+      <animateMotion dur="14s" repeatCount="indefinite">
+        <path d="M 0,0 Q 50,30 100,0 T 200,0 Q 150,-50 100,-100 T 0,-100 Q 50,-50 100,0"/>
+      </animateMotion>
+    </circle>
+
+    <circle cx="412" cy="412" r="1.5" fill="url(#particleGradient)">
+      <animateMotion dur="11s" repeatCount="indefinite">
+        <path d="M 0,0 Q -50,30 -100,0 T -200,0 Q -150,-50 -100,-100 T 0,-100 Q 50,-50 100,0"/>
+      </animateMotion>
+    </circle>
+
+    <!-- Center particles -->
+    <circle cx="256" cy="150" r="1" fill="#ffffff">
+      <animate attributeName="opacity" values="0.2;0.8;0.2" dur="3s" repeatCount="indefinite"/>
+      <animateMotion dur="8s" repeatCount="indefinite">
+        <path d="M 0,0 Q 0,-50 0,-100 Q 50,0 100,0 Q 0,50 0,100 Q -50,0 -100,0 Q 0,-50 0,0"/>
+      </animateMotion>
+    </circle>
+
+    <circle cx="256" cy="362" r="1" fill="#ffffff">
+      <animate attributeName="opacity" values="0.8;0.2;0.8" dur="3s" repeatCount="indefinite"/>
+      <animateMotion dur="8s" repeatCount="indefinite">
+        <path d="M 0,0 Q 0,50 0,100 Q -50,0 -100,0 Q 0,-50 0,-100 Q 50,0 100,0 Q 0,50 0,0"/>
+      </animateMotion>
+    </circle>
+
+    <circle cx="150" cy="256" r="1" fill="#00ffff">
+      <animate attributeName="opacity" values="0.3;0.9;0.3" dur="2.5s" repeatCount="indefinite"/>
+      <animateMotion dur="9s" repeatCount="indefinite">
+        <path d="M 0,0 Q 50,0 100,0 Q 0,-50 0,-100 Q -50,0 -100,0 Q 0,50 0,100 Q 50,0 100,0 Q 0,-50 0,0"/>
+      </animateMotion>
+    </circle>
+
+    <circle cx="362" cy="256" r="1" fill="#00ffff">
+      <animate attributeName="opacity" values="0.9;0.3;0.9" dur="2.5s" repeatCount="indefinite"/>
+      <animateMotion dur="9s" repeatCount="indefinite">
+        <path d="M 0,0 Q -50,0 -100,0 Q 0,50 0,100 Q 50,0 100,0 Q 0,-50 0,-100 Q -50,0 -100,0 Q 0,50 0,0"/>
+      </animateMotion>
+    </circle>
+  </g>
+
+  <!-- Main X with Knight Helmet -->
+  <g transform="translate(256, 256)">
+    <!-- Left arm of X (forms knight helmet visor) -->
+    <path d="M -100 -100 L -50 -50 L -50 50 L -100 100 L -150 50 L -150 -50 Z"
+          fill="url(#xGradient)"
+          stroke="#00ffff"
+          stroke-width="2"
+          filter="url(#mainGlow)">
+      <animateTransform
+        attributeName="transform"
+        attributeType="XML"
+        type="scale"
+        values="1;1.05;1"
+        dur="4s"
+        repeatCount="indefinite"/>
+    </path>
+
+    <!-- Right arm of X -->
+    <path d="M 100 -100 L 50 -50 L 50 50 L 100 100 L 150 50 L 150 -50 Z"
+          fill="url(#xGradient)"
+          stroke="#00ffff"
+          stroke-width="2"
+          filter="url(#mainGlow)">
+      <animateTransform
+        attributeName="transform"
+        attributeType="XML"
+        type="scale"
+        values="1.05;1;1.05"
+        dur="4s"
+        repeatCount="indefinite"/>
+    </path>
+
+    <!-- Center connection point -->
+    <circle cx="0" cy="0" r="20"
+            fill="url(#xGradient)"
+            stroke="#00ffff"
+            stroke-width="3"
+            filter="url(#mainGlow)">
+      <animate attributeName="r" values="18;25;18" dur="3s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Knight helmet details in negative space -->
+    <g fill="url(#xGradient)" opacity="0.6">
+      <!-- Helmet crest/ridge -->
+      <path d="M -60 -110 Q 0 -125 60 -110 Q 30 -118 0 -118 Q -30 -118 -60 -110">
+        <animate attributeName="opacity" values="0.4;0.8;0.4" dur="5s" repeatCount="indefinite"/>
+      </path>
+
+      <!-- Visor opening -->
+      <ellipse cx="0" cy="-15" rx="55" ry="30"
+               fill="none"
+               stroke="url(#xGradient)"
+               stroke-width="1.5"
+               opacity="0.7">
+        <animate attributeName="opacity" values="0.5;0.9;0.5" dur="4s" repeatCount="indefinite"/>
+      </ellipse>
+
+      <!-- Helmet side details -->
+      <g stroke="url(#xGradient)" stroke-width="1" opacity="0.6">
+        <line x1="-110" y1="-30" x2="-100" y2="-30">
+          <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite"/>
+        </line>
+        <line x1="-110" y1="-10" x2="-100" y2="-10">
+          <animate attributeName="opacity" values="0.8;0.3;0.8" dur="3s" repeatCount="indefinite"/>
+        </line>
+        <line x1="-110" y1="10" x2="-100" y2="10">
+          <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite"/>
+        </line>
+        <line x1="-110" y1="30" x2="-100" y2="30">
+          <animate attributeName="opacity" values="0.8;0.3;0.8" dur="3s" repeatCount="indefinite"/>
+        </line>
+
+        <line x1="110" y1="-30" x2="100" y2="-30">
+          <animate attributeName="opacity" values="0.8;0.3;0.8" dur="3s" repeatCount="indefinite"/>
+        </line>
+        <line x1="110" y1="-10" x2="100" y2="-10">
+          <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite"/>
+        </line>
+        <line x1="110" y1="10" x2="100" y2="10">
+          <animate attributeName="opacity" values="0.8;0.3;0.8" dur="3s" repeatCount="indefinite"/>
+        </line>
+        <line x1="110" y1="30" x2="100" y2="30">
+          <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite"/>
+        </line>
+      </g>
+    </g>
+
+    <!-- Additional glow effects -->
+    <g opacity="0.5">
+      <circle cx="-80" cy="-80" r="6" fill="#00ffff" filter="url(#subtleGlow)">
+        <animate attributeName="r" values="4;8;4" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="80" cy="-80" r="6" fill="#00ffff" filter="url(#subtleGlow)">
+        <animate attributeName="r" values="8;4;8" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="-80" cy="80" r="6" fill="#00ffff" filter="url(#subtleGlow)">
+        <animate attributeName="r" values="4;8;4" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="80" cy="80" r="6" fill="#00ffff" filter="url(#subtleGlow)">
+        <animate attributeName="r" values="8;4;8" dur="3s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+  </g>
+
+  <!-- Corner accent indicators -->
+  <g opacity="0.4">
+    <circle cx="50" cy="50" r="3" fill="#00ffff" filter="url(#subtleGlow)">
+      <animate attributeName="opacity" values="0.2;0.6;0.2" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="462" cy="50" r="3" fill="#00ffff" filter="url(#subtleGlow)">
+      <animate attributeName="opacity" values="0.6;0.2;0.6" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="50" cy="462" r="3" fill="#00ffff" filter="url(#subtleGlow)">
+      <animate attributeName="opacity" values="0.2;0.6;0.2" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="462" cy="462" r="3" fill="#00ffff" filter="url(#subtleGlow)">
+      <animate attributeName="opacity" values="0.6;0.2;0.6" dur="4s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

@@ -1,0 +1,71 @@
+[
+  {
+    "id": "post_1761475269902",
+    "author": "nigger",
+    "avatar": null,
+    "content": "nigger nigger nigger",
+    "likes": 0,
+    "comments": 0,
+    "timestamp": "2025-10-26T10:41:09.902Z"
+  },
+  {
+    "id": "post_1760451667671",
+    "author": "TestUser",
+    "avatar": null,
+    "content": "Testing like and comment features!",
+    "likes": 30,
+    "comments": 0,
+    "timestamp": "2025-10-14T14:21:07.671Z",
+    "commentsArray": [
+      {
+        "id": "comment_1760455756911",
+        "author": "Commenter",
+        "content": "This is a great test!",
+        "timestamp": "2025-10-14T15:29:16.911Z"
+      },
+      {
+        "id": "comment_1760455826479",
+        "author": "Commenter",
+        "content": "This is a great test!",
+        "timestamp": "2025-10-14T15:30:26.479Z"
+      }
+    ],
+    "commentCount": 2
+  },
+  {
+    "id": "post_1760451154710",
+    "author": "red",
+    "avatar": null,
+    "content": "this is the best optimizer",
+    "likes": 2,
+    "comments": 0,
+    "timestamp": "2025-10-14T14:12:34.710Z"
+  },
+  {
+    "id": "post_1760451096451",
+    "author": "TestUser",
+    "avatar": null,
+    "content": "Testing the fixed community features!",
+    "likes": 0,
+    "comments": 0,
+    "timestamp": "2025-10-14T14:11:36.451Z"
+  },
+  {
+    "id": "post_1760423328330",
+    "author": "Test",
+    "avatar": null,
+    "content": "Testing community features",
+    "likes": 0,
+    "comments": 0,
+    "timestamp": "2025-10-14T06:28:48.330Z"
+  },
+  {
+    "id": "1",
+    "author": "System",
+    "avatar": null,
+    "content": "Welcome to SQUIRE X OPTIMIZER OS Community! 🚀",
+    "likes": 42,
+    "comments": 5,
+    "timestamp": "2025-10-12T20:34:18.873Z"
+  }
+]

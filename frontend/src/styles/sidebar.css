@@ -1,0 +1,51 @@
+/* Sidebar animation styles */
+.sidebar-logo-animation {
+  animation: sidebar-logo-pulse 2.5s ease-in-out infinite;
+}
+
+.sidebar-subtitle-animation {
+  animation: sidebar-subtitle-pulse 3.5s ease-in-out infinite 0.8s;
+}
+
+.sidebar-ring-animation-fast {
+  animation: spin 10s linear infinite;
+}
+
+.sidebar-ring-animation-medium {
+  animation: spin 6s linear infinite reverse;
+}
+
+.sidebar-ring-animation-slow {
+  animation: spin 14s linear infinite;
+}
+
+.sidebar-beam-animation {
+  animation: sidebar-beam-pulse 1.2s ease-in-out infinite;
+}
+
+.sidebar-beam-animation-delayed {
+  animation: sidebar-beam-pulse 1.2s ease-in-out infinite 0.4s;
+}
+
+.sidebar-beam-animation-fast {
+  animation: sidebar-beam-pulse 1.8s ease-in-out infinite 0.2s;
+}
+
+.sidebar-beam-animation-slow {
+  animation: sidebar-beam-pulse 1.8s ease-in-out infinite 0.6s;
+}
+
+@keyframes sidebar-logo-pulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+@keyframes sidebar-subtitle-pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@keyframes sidebar-beam-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}

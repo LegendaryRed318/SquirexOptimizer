@@ -1,0 +1,24 @@
+{
+  "extends": ["@typescript-eslint/recommended"],
+  "parser": "@typescript-eslint/parser",
+  "plugins": ["@typescript-eslint"],
+  "rules": {
+    "react/forbid-dom-props": "off",
+    "no-unknown-at-rules": "off",
+    "react/no-unknown-property": "off"
+  },
+  "overrides": [
+    {
+      "files": ["*.css"],
+      "rules": {
+        "no-unknown-at-rules": "off"
+      }
+    },
+    {
+      "files": ["**/SystemMonitoring.tsx"],
+      "rules": {
+        "react/forbid-dom-props": "off"
+      }
+    }
+  ]
+}

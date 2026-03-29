@@ -1,0 +1,21 @@
+@import './styles/ai-assistant.css';
+@import './styles/system-monitoring.css';
+@import './styles/graphics-tuner.css';
+
+/* Tailwind CSS at-rules - processed by PostCSS Tailwind plugin */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #00c3ff;
+  --color-accent: #39ff14;
+  --color-neutral: #bfc3c8;
+}
+
+body {
+  background: linear-gradient(145deg, #0a0a0f 0%, #11131a 100%);
+  color: var(--color-neutral);
+  font-family: "Orbitron", "Exo 2", "Rajdhani", sans-serif;
+  color-scheme: dark;
+}
